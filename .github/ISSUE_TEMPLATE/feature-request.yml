@@ -1,0 +1,16 @@
+name: Feature request
+description: 提交功能建议
+title: "[feature-request] "
+labels: ["feature-request"]
+body:
+  - type: markdown
+    attributes:
+      value: "请描述场景，不要提交授权码、密码、Token、API Key、完整 .env、SSH 私钥或商业源码。"
+  - type: textarea
+    id: problem
+    attributes: { label: 要解决的问题 }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: 建议方案 }
+

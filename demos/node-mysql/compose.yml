@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports: ["18092:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"], interval: 2s, timeout: 2s, retries: 30}
+  db:
+    image: mysql:8.4
+    environment: {MYSQL_ROOT_PASSWORD: root-demo, MYSQL_DATABASE: demo, MYSQL_USER: demo, MYSQL_PASSWORD: demo}
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck: {test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot-demo"], interval: 3s, timeout: 3s, retries: 40}

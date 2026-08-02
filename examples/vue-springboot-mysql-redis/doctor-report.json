@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "scanId": "scn_sQFYdYIumvOrNeidTATzeJS0GgwuLwrx6ityCuQkYvY",
+  "generatedAt": "2026-08-01T20:49:16.439585Z",
+  "doctorVersion": "1.0.0",
+  "ruleSetVersion": "2026.08.1",
+  "mode": "LOCAL",
+  "privacy": {
+    "sourceUploaded": false,
+    "secretValuesCollected": false,
+    "sensitiveFilesSkipped": 0,
+    "excludedCategories": [
+      "真实环境变量值",
+      "密码",
+      "Token",
+      "Cookie",
+      "私钥",
+      "完整源码上传"
+    ]
+  },
+  "project": {
+    "displayName": "vue-springboot-mysql-redis",
+    "fingerprint": "fp_v1_1cc6772df11c209e01a802dd4b01096c6637c78cf22fe69f7f78f0aef15e575d",
+    "modules": [
+      {
+        "path": "backend",
+        "kind": "BACKEND",
+        "buildCommand": "./mvnw -DskipTests package",
+        "startCommand": "java -jar app.jar",
+        "port": 8080
+      },
+      {
+        "path": "frontend",
+        "kind": "FRONTEND",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run start",
+        "outputDir": "dist",
+        "packageManager": "npm",
+        "port": 3000
+      }
+    ],
+    "directories": [
+      {
+        "path": "backend",
+        "category": "BACKEND"
+      },
+      {
+        "path": "docs",
+        "category": "DOCUMENTATION"
+      },
+      {
+        "path": "frontend",
+        "category": "FRONTEND"
+      }
+    ],
+    "environmentVariableNames": [
+      "APP_PORT",
+      "DB_NAME",
+      "DB_PASSWORD",
+      "DB_USERNAME",
+      "REDIS_PASSWORD"
+    ],
+    "databaseMigrations": [
+      {
+        "path": "init.sql",
+        "size": 200,
+        "sha256": "aa7828b2f3753ef3e42bb8fc063438aa279ac7133dd6cf5feade9a8e0185333c",
+        "order": 1
+      }
+    ],
+    "entrypoints": [
+      {
+        "type": "DOCKERFILE",
+        "path": "backend/Dockerfile"
+      },
+      {
+        "type": "COMPOSE",
+        "path": "compose.yml"
+      },
+      {
+        "type": "DEPLOY_SPEC",
+        "path": "deploy.yaml"
+      },
+      {
+        "type": "DOCKERFILE",
+        "path": "frontend/Dockerfile"
+      }
+    ],
+    "detectedFiles": [
+      {
+        "path": ".env.example",
+        "kind": "ENVIRONMENT_EXAMPLE",
+        "size": 145
+      },
+      {
+        "path": "README.md",
+        "kind": "DOCUMENTATION_OR_CONFIG",
+        "size": 1146
+      },
+      {
+        "path": "backend/Dockerfile",
+        "kind": "CONTAINER",
+        "size": 445
+      },
+      {
+        "path": "backend/pom.xml",
+        "kind": "MANIFEST",
+        "size": 1440
+      },
+      {
+        "path": "backend/src/main/java/com/aideploy/demo/DemoApplication.java",
+        "kind": "SOURCE_SECURITY_SAMPLE",
+        "size": 317
+      },
+      {
+        "path": "backend/src/main/java/com/aideploy/demo/DemoController.java",
+        "kind": "SOURCE_SECURITY_SAMPLE",
+        "size": 1323
+      },
+      {
+        "path": "backend/src/main/resources/application.yml",
+        "kind": "APPLICATION_CONFIG",
+        "size": 385
+      },
+      {
+        "path": "compose.yml",
+        "kind": "CONTAINER",
+        "size": 1792
+      },
+      {
+        "path": "deploy.yaml",
+        "kind": "DOCUMENTATION_OR_CONFIG",
+        "size": 255
+      },
+      {
+        "path": "frontend/Dockerfile",
+        "kind": "CONTAINER",
+        "size": 271
+      },
+      {
+        "path": "frontend/nginx.conf",
+        "kind": "DOCUMENTATION_OR_CONFIG",
+        "size": 205
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "kind": "MANIFEST",
+        "size": 39278
+      },
+      {
+        "path": "frontend/package.json",
+        "kind": "MANIFEST",
+        "size": 353
+      },
+      {
+        "path": "frontend/src/main.js",
+        "kind": "SOURCE_SECURITY_SAMPLE",
+        "size": 754
+      },
+      {
+        "path": "init.sql",
+        "kind": "DATABASE_MIGRATION",
+        "size": 200
+      }
+    ]
+  },
+  "stacks": {
+    "frontend": [
+      {
+        "name": "Vue 3",
+        "version": "3.5.10",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "frontend/package.json"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Vite",
+        "version": "5.4.8",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "frontend/package.json"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Node.js Toolchain",
+        "version": "\u003e=20",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "frontend/package.json"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      }
+    ],
+    "backend": [
+      {
+        "name": "Spring Boot",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "backend/pom.xml"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Java",
+        "version": "21",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "backend/pom.xml"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Dockerfile",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "backend/Dockerfile",
+          "frontend/Dockerfile"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Docker Compose",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "compose.yml"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      }
+    ],
+    "dataServices": [
+      {
+        "name": "MySQL",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          "backend/Dockerfile",
+          "backend/pom.xml",
+          "backend/src/main/resources/application.yml",
+          "compose.yml",
+          "frontend/package-lock.json",
+          "frontend/package.json"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      },
+      {
+        "name": "Redis",
+        "detected": true,
+        "supportStatus": "SUPPORTED",
+        "evidence": [
+          ".env.example",
+          "backend/Dockerfile",
+          "backend/pom.xml",
+          "backend/src/main/resources/application.yml",
+          "compose.yml",
+          "frontend/package-lock.json",
+          "frontend/package.json"
+        ],
+        "ruleSetVersion": "2026.08.1"
+      }
+    ]
+  },
+  "server": {
+    "checked": false,
+    "currentUserRoot": false,
+    "sudoAvailable": false,
+    "capabilities": null,
+    "ports": null,
+    "networks": null
+  },
+  "compatibility": {
+    "level": "B",
+    "result": "ADJUSTABLE",
+    "summary": "完成 1 项阻断调整并重新检测后，可进入正式部署。"
+  },
+  "issues": [
+    {
+      "code": "SERVER_CHECK_REQUIRED",
+      "name": "SERVER_CHECK_REQUIRED",
+      "severity": "WARNING",
+      "category": "SERVER",
+      "supportStatus": "ADJUSTABLE",
+      "message": "尚未在目标 Linux 服务器验证资源和运行环境。",
+      "suggestions": [
+        "把项目放到目标服务器后运行 aideploy doctor --server-check on"
+      ],
+      "blocking": true,
+      "supportRecommended": false
+    },
+    {
+      "code": "CONTAINER_USER_UNSPECIFIED",
+      "name": "CONTAINER_USER_UNSPECIFIED",
+      "severity": "WARNING",
+      "category": "SECURITY",
+      "supportStatus": "ADJUSTABLE",
+      "message": "Dockerfile 未声明非 root 运行用户。",
+      "suggestions": [
+        "创建专用低权限用户并使用 USER 指令运行应用"
+      ],
+      "evidencePath": "frontend/Dockerfile",
+      "blocking": false,
+      "supportRecommended": false
+    },
+    {
+      "code": "DATABASE_BACKUP_PLAN_REQUIRED",
+      "name": "DATABASE_BACKUP_PLAN_REQUIRED",
+      "severity": "INFO",
+      "category": "OPERATIONS",
+      "supportStatus": "SUPPORTED",
+      "message": "正式上线前需要确认数据库备份和恢复方案。",
+      "suggestions": [
+        "配置定时备份、异机保存，并至少演练一次恢复"
+      ],
+      "blocking": false,
+      "supportRecommended": false
+    },
+    {
+      "code": "DOCKER_BROAD_COPY",
+      "name": "DOCKER_BROAD_COPY",
+      "severity": "WARNING",
+      "category": "SECURITY",
+      "supportStatus": "ADJUSTABLE",
+      "message": "Dockerfile 会复制整个项目目录，可能把无关或敏感文件带入镜像。",
+      "suggestions": [
+        "使用精确 COPY，并在 .dockerignore 中排除 .env、私钥、.git 和 .aideploy"
+      ],
+      "evidencePath": "frontend/Dockerfile",
+      "blocking": false,
+      "supportRecommended": false
+    }
+  ],
+  "nextActions": [
+    {
+      "type": "FIX",
+      "title": "按建议调整",
+      "description": "优先处理阻断问题。"
+    },
+    {
+      "type": "RESCAN",
+      "title": "重新检测",
+      "description": "修改后再次运行相同 Doctor 命令。"
+    }
+  ],
+  "scanStatistics": {
+    "visitedEntries": 32,
+    "analyzedFiles": 15,
+    "skippedSensitiveFiles": 0,
+    "skippedIgnoredEntries": 6,
+    "totalAnalyzedBytes": 48309,
+    "durationMs": 14,
+    "limitReached": false
+  }
+}

@@ -1,0 +1,40 @@
+name: Deploy failed
+description: 提交脱敏的正式部署失败信息
+title: "[deploy-failed] "
+labels: ["deploy-failed"]
+body:
+  - type: markdown
+    attributes:
+      value: "禁止公开提交授权码、数据库密码、Token、API Key、完整 .env、SSH 私钥或完整商业源码。"
+  - type: input
+    id: stage
+    attributes: { label: 部署阶段 }
+    validations: { required: true }
+  - type: input
+    id: code
+    attributes: { label: 错误码 }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: 脱敏错误日志 }
+    validations: { required: true }
+  - type: dropdown
+    id: first
+    attributes: { label: 是否首次部署, options: ["是", "否"] }
+    validations: { required: true }
+  - type: input
+    id: docker
+    attributes: { label: Docker 版本 }
+    validations: { required: true }
+  - type: input
+    id: compose
+    attributes: { label: Docker Compose 版本 }
+    validations: { required: true }
+  - type: dropdown
+    id: modified
+    attributes: { label: 是否修改过生成配置, options: ["否", "是"] }
+    validations: { required: true }
+  - type: input
+    id: scan
+    attributes: { label: Doctor 报告编号（不要附访问凭证） }
+

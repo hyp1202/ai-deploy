@@ -1,0 +1,6 @@
+schemaVersion: "1.0"
+project: { name: vue-springboot-mysql-redis }
+runtime: { type: docker-compose, composeFile: compose.yml }
+health: { path: /api/health, timeoutSeconds: 240 }
+server: { minimumCpuCores: 2, minimumMemoryMb: 3072, minimumDiskMb: 12288 }
+

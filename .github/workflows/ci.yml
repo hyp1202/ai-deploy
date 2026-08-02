@@ -1,0 +1,35 @@
+name: Doctor CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+      - name: Format, test, vet and golden reports
+        run: |
+          test -z "$(gofmt -l .)"
+          ./scripts/test-doctor.sh
+      - name: Four release targets
+        run: ./scripts/build-release.sh 1.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doctor-release-candidate
+          path: dist/
+
+  demos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, initialize, health-check and clean all demos
+        run: ./scripts/test-demos.sh

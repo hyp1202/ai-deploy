@@ -1,0 +1,21 @@
+name: Doctor bug
+description: 报告 Doctor 扫描异常或误判
+title: "[doctor-bug] "
+labels: ["doctor-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "禁止公开提交授权码、数据库密码、Token、API Key、完整 .env、SSH 私钥或完整商业源码。"
+  - type: input
+    id: version
+    attributes: { label: Doctor 版本 }
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes: { label: 操作系统, options: [Ubuntu, Debian, CentOS/RHEL, macOS, 其他 Linux] }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: 脱敏后的现象与预期 }
+    validations: { required: true }
+

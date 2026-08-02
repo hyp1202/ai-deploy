@@ -1,0 +1,31 @@
+name: Compatibility report
+description: Report a reproducible false positive, false negative, or unsupported stack.
+title: "[compatibility] "
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include license keys, .env files, tokens, API keys, private keys, cookies, production data, private report links, or complete commercial source."
+  - type: input
+    id: version
+    attributes: {label: Doctor version, placeholder: "1.0.0"}
+    validations: {required: true}
+  - type: dropdown
+    id: level
+    attributes: {label: Reported level, options: [A, B, C, D]}
+    validations: {required: true}
+  - type: textarea
+    id: stack
+    attributes: {label: Sanitized stack and versions}
+    validations: {required: true}
+  - type: textarea
+    id: reproduction
+    attributes: {label: Minimal public or synthetic reproduction}
+    validations: {required: true}
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I removed secrets, production data, private links, and complete commercial source.
+          required: true

@@ -1,0 +1,24 @@
+name: Doctor bug
+description: Report a local CLI or report generation problem.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic data. Never upload .env, license keys, tokens, private keys, cookies, production data, or private report URLs."
+  - type: input
+    id: version
+    attributes: {label: Doctor version}
+    validations: {required: true}
+  - type: input
+    id: platform
+    attributes: {label: OS and architecture, placeholder: "Ubuntu 24.04 amd64"}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Minimal reproduction steps}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Expected and actual result}
+    validations: {required: true}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/aideploy/ai-deploy/security/advisories/new
+    about: Use a private advisory. Never post secrets publicly.
+  - name: Account, billing or private report
+    url: https://www.leshengtongpro.cn/contact
+    about: Use the private customer support channel.

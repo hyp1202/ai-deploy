@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports: ["18093:8080"]
+    depends_on:
+      cache: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"], interval: 2s, timeout: 2s, retries: 30}
+  cache:
+    image: redis:7.4-alpine
+    command: ["sh", "-c", "redis-server --daemonize yes && until redis-cli ping; do sleep 1; done && redis-cli set demo:initialized yes && tail -f /dev/null"]
+    healthcheck: {test: ["CMD", "redis-cli", "get", "demo:initialized"], interval: 2s, timeout: 2s, retries: 30}

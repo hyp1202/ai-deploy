@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">AI-Deploy Doctor A 级报告终端截图</title>
+  <desc id="desc">运行本地 Doctor 检测 Vue、Spring Boot 和 MySQL Demo，生成 JSON 与 Markdown 报告。</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b2a"/><stop offset="1" stop-color="#0d3546"/></linearGradient></defs>
+  <rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+  <rect x="38" y="38" width="1124" height="599" rx="20" fill="#06151f" stroke="#2a5968"/>
+  <circle cx="72" cy="72" r="8" fill="#ff6b6b"/><circle cx="98" cy="72" r="8" fill="#ffd166"/><circle cx="124" cy="72" r="8" fill="#39d98a"/>
+  <text x="165" y="79" fill="#8fb8c5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17">ai-deploy-doctor · local read-only scan</text>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="22">
+    <text x="72" y="145" fill="#6ee7f2">$</text><text x="98" y="145" fill="#e8fbff">ai-deploy doctor --project examples/vue-springboot-mysql --local</text>
+    <text x="72" y="203" fill="#8fb8c5">[只读] 跳过 .env、私钥、依赖目录与符号链接</text>
+    <text x="72" y="249" fill="#8fb8c5">[预算] files ≤ 20,000 · file ≤ 2 MiB · timeout ≤ 60s</text>
+    <text x="72" y="315" fill="#39d98a">Doctor 完成：A 级（COMPATIBLE）</text>
+    <text x="72" y="369" fill="#e8fbff">技术栈：Go · PostgreSQL · Docker Compose</text>
+    <text x="72" y="423" fill="#e8fbff">摘要：符合 Linux 单机容器部署的 V1 基线</text>
+    <text x="72" y="487" fill="#6ee7f2">JSON：</text><text x="164" y="487" fill="#e8fbff">/tmp/report.json</text>
+    <text x="72" y="533" fill="#6ee7f2">Markdown：</text><text x="204" y="533" fill="#e8fbff">/tmp/report.md</text>
+    <text x="72" y="595" fill="#39d98a">✓ golden report matched · project tree unchanged · canary not found</text>
+  </g>
+</svg>

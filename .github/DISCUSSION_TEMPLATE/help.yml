@@ -1,0 +1,11 @@
+title: "[使用帮助] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "请先脱敏：不要发布授权码、数据库密码、Token、API Key、完整 .env、SSH 私钥或商业源码。"
+  - type: textarea
+    id: question
+    attributes: { label: 问题与已尝试步骤 }
+    validations: { required: true }
+

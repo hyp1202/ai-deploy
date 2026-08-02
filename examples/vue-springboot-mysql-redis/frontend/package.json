@@ -1,0 +1,11 @@
+{
+  "name": "vue-springboot-mysql-redis-demo-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "vite", "build": "vite build", "start": "vite preview --host 0.0.0.0" },
+  "dependencies": { "@vitejs/plugin-vue": "5.1.4", "vite": "5.4.8", "vue": "3.5.10" },
+  "devDependencies": {}
+}
+

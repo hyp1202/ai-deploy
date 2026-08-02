@@ -1,0 +1,10 @@
+title: "[部署案例] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "只发布你有权公开的脱敏内容；共创申请不代表案例授权。"
+  - type: textarea
+    id: case
+    attributes: { label: 技术栈、部署环境和结果 }
+    validations: { required: true }

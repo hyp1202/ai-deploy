@@ -1,0 +1,42 @@
+name: Compatibility
+description: 提交项目兼容性反馈
+title: "[compatibility] "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: "禁止公开提交授权码、数据库密码、Token、API Key、完整 .env、SSH 私钥或完整商业源码。"
+  - type: input
+    id: os
+    attributes: { label: 操作系统和版本 }
+    validations: { required: true }
+  - type: input
+    id: arch
+    attributes: { label: CPU 架构 }
+    validations: { required: true }
+  - type: input
+    id: frontend
+    attributes: { label: 前端技术 }
+  - type: input
+    id: backend
+    attributes: { label: 后端技术 }
+  - type: input
+    id: database
+    attributes: { label: 数据库 }
+  - type: input
+    id: cache
+    attributes: { label: 缓存 }
+  - type: dropdown
+    id: local
+    attributes: { label: 项目是否能在本地运行, options: ["是", "否"] }
+    validations: { required: true }
+  - type: input
+    id: scan
+    attributes: { label: Doctor 报告编号（不要附访问凭证） }
+  - type: textarea
+    id: log
+    attributes: { label: 脱敏错误日志 }
+  - type: dropdown
+    id: beta
+    attributes: { label: 是否愿意参加共创测试, options: ["愿意", "暂不"] }
+
